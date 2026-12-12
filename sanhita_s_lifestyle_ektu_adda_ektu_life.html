@@ -1,0 +1,820 @@
+<style>
+    :root {
+      --ink: #29221f;
+      --cream: #fff8ed;
+      --pink: #ff6f7d;
+      --yellow: #ffd65a;
+      --green: #b9d7a8;
+      --blue: #b8dce5;
+      --lilac: #d8c5ed;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 90%); margin: auto; }
+
+    nav {
+      min-height: 76px;
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: -0.8px;
+      white-space: nowrap;
+    }
+    .logo b { color: var(--pink); }
+    .navlinks {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .navlinks a:hover { color: var(--pink); }
+    .follow {
+      background: var(--ink);
+      color: white;
+      border-radius: 30px;
+      padding: 11px 17px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hero {
+      padding: 34px 0 76px;
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      gap: 35px;
+      align-items: center;
+    }
+    .tiny {
+      font-family: Kalam, cursive;
+      color: #e45d6b;
+      font-size: 20px;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+    .hero h1 {
+      font: 700 clamp(44px, 7vw, 82px)/1.02 'Playfair Display', serif;
+      letter-spacing: -2.2px;
+      margin: 12px 0 18px;
+    }
+    .hero h1 span {
+      color: var(--pink);
+      font-style: italic;
+    }
+    .hero p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #71655e;
+      max-width: 430px;
+      margin: 0;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .pink {
+      background: var(--pink);
+      color: white;
+      box-shadow: 0 7px 0 #e65d6b;
+    }
+    .plain { border: 1.5px solid #d9cfc3; }
+
+    .hero-art {
+      height: 475px;
+      position: relative;
+    }
+    .beach {
+      position: absolute;
+      inset: 0 16px 15px 25px;
+      border-radius: 48% 48% 28px 28px;
+      overflow: hidden;
+      transform: rotate(2deg);
+      background: #d9c2a8;
+      border: 2.5px solid var(--ink);
+    }
+    .beach img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(1.06);
+    }
+    .beach:after {
+      content: 'PURI DAYS ☀';
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: var(--yellow);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      box-shadow: 0 6px 16px #29221f26;
+    }
+
+    /* Subtle Butterfly Welcome Glide */
+    .welcome-butterfly {
+      position: fixed;
+      top: 84px;
+      left: -50px;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 999;
+      animation: butterflyGlide 6.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+    }
+    .welcome-butterfly svg {
+      width: 100%;
+      height: 100%;
+      animation: wingFlap 0.24s ease-in-out infinite alternate;
+    }
+    @keyframes wingFlap {
+      0% { transform: scaleX(1) rotate(-8deg); }
+      100% { transform: scaleX(0.45) rotate(8deg); }
+    }
+    @keyframes butterflyGlide {
+      0% { transform: translate(0vw, 10px); opacity: 0; }
+      12% { opacity: 0.95; }
+      35% { transform: translate(34vw, -22px); }
+      65% { transform: translate(68vw, 18px); }
+      88% { opacity: 0.95; }
+      100% { transform: translate(106vw, -16px); opacity: 0; }
+    }
+    .sticker {
+      position: absolute;
+      padding: 11px 15px;
+      border-radius: 14px;
+      font: 700 16px Kalam, cursive;
+      box-shadow: 0 8px 25px #49352a22;
+      white-space: nowrap;
+    }
+    .s1 {
+      background: var(--yellow);
+      top: 38px;
+      left: -6px;
+      transform: rotate(-8deg);
+    }
+    .s2 {
+      background: var(--pink);
+      color: white;
+      right: -2px;
+      bottom: 36px;
+      transform: rotate(6deg);
+    }
+    .spark {
+      position: absolute;
+      right: 12px;
+      top: 4px;
+      font-size: 38px;
+      color: #f2a832;
+    }
+
+    .marquee {
+      background: var(--yellow);
+      padding: 13px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      font-size: 12px;
+      text-align: center;
+    }
+    .marquee span { padding: 0 14px; }
+
+    .section { padding: 74px 0; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 27px;
+    }
+    .head h2 {
+      font: 700 clamp(32px, 5vw, 51px)/1.05 'Playfair Display', serif;
+      margin: 5px 0;
+    }
+    .scribble {
+      font: 20px Kalam, cursive;
+      color: #e45d6b;
+    }
+    .head p {
+      color: #7b7068;
+      font-size: 13px;
+      max-width: 300px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr .85fr;
+      gap: 15px;
+    }
+    .card {
+      border-radius: 22px;
+      min-height: 250px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+    .card h3 {
+      font: 700 28px 'Playfair Display', serif;
+      margin: 0;
+      max-width: 190px;
+    }
+    .card p {
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 220px;
+      margin: 8px 0 0;
+    }
+    .card .emoji {
+      font-size: 40px;
+      align-self: end;
+    }
+    .c1 { background: var(--pink); color: white; }
+    .c2 { background: var(--green); }
+    .c3 { background: var(--lilac); }
+
+    .reels { background: #f4e9dc; }
+    .reelgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .reelcopy h2 {
+      font: 700 clamp(32px, 5vw, 45px)/1.08 'Playfair Display', serif;
+      margin: 9px 0;
+    }
+    .reelcopy p {
+      font-size: 14px;
+      color: #756961;
+      line-height: 1.75;
+      margin: 0 0 22px;
+    }
+
+    /* Swipeable Top 10 Videos Carousel */
+    .reel-carousel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .reel-track {
+      display: flex;
+      gap: 14px;
+      width: min(100%, 340px);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      border-radius: 24px;
+    }
+    .reel-track::-webkit-scrollbar { display: none; }
+    .reel-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      aspect-ratio: 9/16;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #211c19;
+      box-shadow: 0 16px 35px #49352a22;
+      position: relative;
+    }
+    .reel-slide iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .reel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .reel-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid #d9cfc3;
+      background: #fff8ed;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reel-nav-btn:hover {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+    }
+    .reel-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .reel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      border: 0;
+      padding: 0;
+      background: #d3c6ba;
+      cursor: pointer;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .reel-dot.active {
+      width: 20px;
+      background: var(--pink);
+    }
+    .reel-counter {
+      font-size: 12px;
+      font-weight: 700;
+      color: #756961;
+      margin-top: 6px;
+    }
+
+    .social {
+      padding: 60px 0;
+      text-align: center;
+    }
+    .social h2 {
+      font: 700 clamp(30px, 5vw, 43px)/1.1 'Playfair Display', serif;
+      margin: 8px 0 12px;
+    }
+    .social p {
+      color: #776b63;
+      font-size: 14px;
+      line-height: 1.65;
+      margin: 0 auto;
+    }
+    .socialbuttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .socialbuttons a {
+      border-radius: 30px;
+      padding: 13px 22px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .ig { background: #f8c5d0; }
+    .fb { background: #c7d9f7; }
+    .yt { background: #ffb9ae; }
+
+    footer {
+      background: var(--ink);
+      color: white;
+      padding: 28px 0;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .foot small { color: #d0c5be; }
+    .foot a {
+      font-size: 12px;
+      color: #ffe08a;
+      font-weight: 700;
+    }
+
+    @media (max-width: 720px) {
+      .wrap { width: 88%; }
+      nav {
+        min-height: 64px;
+        padding: 16px 0 8px;
+      }
+      .logo { font-size: 18px; }
+      .navlinks { display: none; }
+      .follow {
+        padding: 9px 13px;
+        font-size: 11px;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 18px 0 54px;
+        gap: 34px;
+      }
+      .tiny { font-size: 18px; }
+      .hero h1 {
+        font-size: 46px;
+        letter-spacing: -1.6px;
+        margin: 8px 0 14px;
+      }
+      .hero p { font-size: 14.5px; }
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-top: 22px;
+      }
+      .actions .btn {
+        width: 100%;
+        padding: 14px 20px;
+      }
+      .hero-art {
+        height: 360px;
+        max-width: 310px;
+        width: 100%;
+        margin: 6px auto 0;
+      }
+      .beach {
+        inset: 6px 14px 12px 14px;
+      }
+      .sticker {
+        padding: 8px 12px;
+        font-size: 13.5px;
+        border-radius: 12px;
+      }
+      .s1 {
+        top: 14px;
+        left: -4px;
+      }
+      .s2 {
+        right: -4px;
+        bottom: 24px;
+      }
+      .spark {
+        right: 4px;
+        top: -6px;
+        font-size: 30px;
+      }
+      .marquee {
+        font-size: 11px;
+        padding: 11px 0;
+      }
+      .marquee span { padding: 0 8px; }
+      .section { padding: 52px 0; }
+      .head {
+        display: block;
+        margin-bottom: 22px;
+      }
+      .head p { margin-top: 10px; }
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .card {
+        min-height: 175px;
+        padding: 20px;
+      }
+      .card h3 { font-size: 25px; }
+      .card .emoji { font-size: 34px; }
+      .reelgrid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .social { padding: 48px 0; }
+      .socialbuttons {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 280px;
+        margin: 22px auto 0;
+      }
+      .foot {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#">sanhita's <b>lifestyle ✿</b></a>
+      <div class="navlinks">
+        <a href="#vibes">My world</a>
+        <a href="#diaries">Diaries</a>
+        <a href="#connect">Say hello</a>
+      </div>
+      <a class="follow" href="#collab">COLLAB WITH ME ✨</a>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <span class="tiny">hey you, welcome! ♡</span>
+        <h1>Ektu adda.<br><span>Ektu life!</span></h1>
+        <p>Little moments, big smiles, random plans &amp; all the fun in between. Come hang out in my little corner of the internet!</p>
+        <div class="actions">
+          <a class="btn pink" href="#vibes">Cholo ghure ashi ↓</a>
+          <a class="btn plain" href="https://www.youtube.com/@SANHITASLIFESTYLEVLOG" target="_blank" rel="noreferrer">Watch my vlogs ▶</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="beach">
+          <img
+            src="./assets/sanhita.jpg"
+            alt="Sanhita Paul"
+            onerror="this.onerror=null; this.src='https://i.ytimg.com/vi/0ReQhkWlRZo/hqdefault.jpg';"
+          >
+        </div>
+        <div class="sticker s1">sunshine &amp; good vibes ☀</div>
+        <div class="sticker s2">life lately ✨</div>
+        <div class="spark">✳</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Subtle Entrance Butterfly -->
+  <div class="welcome-butterfly" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none">
+      <path d="M32 32C22 14 6 12 8 28C10 38 22 40 32 34Z" fill="#ff6f7d"/>
+      <path d="M32 32C42 14 58 12 56 28C54 38 42 40 32 34Z" fill="#ff6f7d"/>
+      <path d="M32 34C22 38 12 48 18 54C24 58 30 46 32 36Z" fill="#ffd65a"/>
+      <path d="M32 34C42 38 52 48 46 54C40 58 34 46 32 36Z" fill="#ffd65a"/>
+      <rect x="30.5" y="20" width="3" height="24" rx="1.5" fill="#29221f"/>
+    </svg>
+  </div>
+
+  <div class="marquee">
+    <span>♥ DAILY DOSE OF HAPPINESS</span> ✿ <span>CHA • CHILL • CHATTAR-PATTAR</span> ✿ <span>GOOD VIBES ONLY</span> ✿ <span>♥ DAILY DOSE OF HAPPINESS</span>
+  </div>
+
+  <section class="section" id="vibes">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="scribble">so, what's the scene?</div>
+          <h2>My little duniya 💖</h2>
+        </div>
+        <p>A little bit of everything I love sharing. No perfect life, just real-life moments.</p>
+      </div>
+
+      <div class="cards">
+        <a class="card c1" href="https://www.instagram.com/sanhitas_lifestyle/" target="_blank" rel="noreferrer">
+          <div>
+            <h3>Daily dose<br>of drama!</h3>
+            <p>Everyday scenes, happy chaos &amp; little stories.</p>
+          </div>
+          <div class="emoji">☕</div>
+        </a>
+
+        <a class="card c2" href="https://www.youtube.com/@SANHITASLIFESTYLEVLOG" target="_blank" rel="noreferrer">
+          <div>
+            <h3>Vlog wali<br>life 🎬</h3>
+            <p>Come along. Let's make memories.</p>
+          </div>
+          <div class="emoji">📹</div>
+        </a>
+
+        <a class="card c3" href="https://www.instagram.com/sanhitas_lifestyle/" target="_blank" rel="noreferrer">
+          <div>
+            <h3>Pretty little<br>things</h3>
+            <p>Favourite finds, fun times &amp; everything in between.</p>
+          </div>
+          <div class="emoji">🌸</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reels" id="diaries">
+    <div class="wrap reelgrid">
+      <div class="reelcopy">
+        <span class="scribble">a little peek into my world...</span>
+        <h2>Watch my latest<br>little moment! ✨</h2>
+        <p>Swipe left or right to browse my top 10 latest videos &amp; Shorts right here!</p>
+        <a id="activeShortLink" class="btn pink" href="https://youtube.com/shorts/FugtxxunXtQ" target="_blank" rel="noreferrer">Watch on YouTube ↗</a>
+      </div>
+
+      <div class="reel-carousel-wrap">
+        <div class="reel-track" id="reelTrack" aria-label="Top 10 latest videos carousel">
+          <div class="reel-slide" data-index="0">
+            <iframe src="https://www.youtube.com/embed/FugtxxunXtQ?playsinline=1&rel=0" title="Sanhita's Lifestyle Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="reel-controls">
+          <button type="button" class="reel-nav-btn" id="prevReelBtn" aria-label="Previous video">←</button>
+          <div class="reel-dots" id="reelDots"></div>
+          <button type="button" class="reel-nav-btn" id="nextReelBtn" aria-label="Next video">→</button>
+        </div>
+        <div class="reel-counter" id="reelCounter">1 / 10 • Swipe left or right</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="social" id="collab" style="background:#ffd65a;padding:48px 0">
+    <div class="wrap">
+      <span class="scribble" style="color:#9b4651">brands, creators &amp; good people — hello!</span>
+      <h2>Let's make something fun together! 💌</h2>
+      <p style="max-width:520px;margin:0 auto 22px">Got a cute idea, a brand collaboration or something exciting in mind? Let's talk!</p>
+      <div class="socialbuttons">
+        <a class="ig" href="https://www.instagram.com/sanhitas_lifestyle/" target="_blank" rel="noreferrer">COLLAB WITH ME ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="social" id="connect">
+    <div class="wrap">
+      <span class="scribble">don't be a stranger!</span>
+      <h2>Milte hain socials pe? 💌</h2>
+      <p>Follow, watch, say hi — there's always room for one more friend here.</p>
+      <div class="socialbuttons">
+        <a class="ig" href="https://www.instagram.com/sanhitas_lifestyle/" target="_blank" rel="noreferrer">Instagram ↗</a>
+        <a class="fb" href="https://www.facebook.com/sanhitapaulofficial/" target="_blank" rel="noreferrer">Facebook ↗</a>
+        <a class="yt" href="https://www.youtube.com/@SANHITASLIFESTYLEVLOG" target="_blank" rel="noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <b>sanhita's lifestyle ✿</b>
+      <small>Made with a little desi tadka &amp; lots of pyaar ♥</small>
+      <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Fallback video IDs in case YouTube RSS feed is temporarily unreachable
+      const FALLBACK_VIDEOS = [
+        "FugtxxunXtQ",
+        "0ReQhkWlRZo",
+        "Ppp29G77kQc",
+        "BjTJIsu110Q",
+        "FugtxxunXtQ",
+        "0ReQhkWlRZo",
+        "Ppp29G77kQc",
+        "BjTJIsu110Q",
+        "FugtxxunXtQ",
+        "0ReQhkWlRZo"
+      ];
+
+      // Replace with Sanhita's exact UC... Channel ID if needed, or leave as-is to auto-resolve @SANHITASLIFESTYLEVLOG
+      const CHANNEL_HANDLE = "SANHITASLIFESTYLEVLOG";
+      const EXPLICIT_CHANNEL_ID = "";
+
+      const track = document.getElementById("reelTrack");
+      const dotsWrap = document.getElementById("reelDots");
+      const counter = document.getElementById("reelCounter");
+      const activeLink = document.getElementById("activeShortLink");
+
+      let videoIds = [...FALLBACK_VIDEOS];
+      let slides = [];
+      let dots = [];
+      let activeIndex = 0;
+
+      function buildCarousel(ids) {
+        videoIds = ids.slice(0, 10);
+        track.innerHTML = "";
+        dotsWrap.innerHTML = "";
+
+        videoIds.forEach((id, idx) => {
+          const slide = document.createElement("div");
+          slide.className = "reel-slide";
+          slide.dataset.index = String(idx);
+
+          const iframe = document.createElement("iframe");
+          iframe.title = `Sanhita's Lifestyle Video ${idx + 1}`;
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          iframe.referrerPolicy = "strict-origin-when-cross-origin";
+          iframe.allowFullscreen = true;
+
+          const embedUrl = `https://www.youtube.com/embed/${id}?playsinline=1&rel=0`;
+          if (idx <= 1) {
+            iframe.src = embedUrl;
+          } else {
+            iframe.dataset.src = embedUrl;
+          }
+
+          slide.appendChild(iframe);
+          track.appendChild(slide);
+
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "reel-dot" + (idx === 0 ? " active" : "");
+          dot.setAttribute("aria-label", `Video ${idx + 1}`);
+          dot.addEventListener("click", () => goToSlide(idx));
+          dotsWrap.appendChild(dot);
+        });
+
+        slides = Array.from(track.querySelectorAll(".reel-slide"));
+        dots = Array.from(dotsWrap.querySelectorAll(".reel-dot"));
+        updateUI(0);
+      }
+
+      function hydrateSlide(idx) {
+        const slide = slides[idx];
+        if (!slide) return;
+        const iframe = slide.querySelector("iframe");
+        if (iframe && !iframe.src && iframe.dataset.src) {
+          iframe.src = iframe.dataset.src;
+        }
+      }
+
+      function updateUI(idx) {
+        activeIndex = idx;
+        hydrateSlide(idx);
+        hydrateSlide(idx + 1);
+        dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+        counter.textContent = `${idx + 1} / ${videoIds.length} • Swipe left or right`;
+        activeLink.href = `https://www.youtube.com/watch?v=${videoIds[idx]}`;
+      }
+
+      function goToSlide(idx) {
+        const clamped = Math.max(0, Math.min(videoIds.length - 1, idx));
+        const slideWidth = track.clientWidth + 14;
+        track.scrollTo({ left: clamped * slideWidth, behavior: "smooth" });
+        updateUI(clamped);
+      }
+
+      track.addEventListener("scroll", () => {
+        const slideWidth = track.clientWidth + 14;
+        if (slideWidth <= 0) return;
+        const idx = Math.round(track.scrollLeft / slideWidth);
+        if (idx !== activeIndex && idx >= 0 && idx < videoIds.length) {
+          updateUI(idx);
+        }
+      }, { passive: true });
+
+      document.getElementById("prevReelBtn").addEventListener("click", () => goToSlide(activeIndex - 1));
+      document.getElementById("nextReelBtn").addEventListener("click", () => goToSlide(activeIndex + 1));
+
+      // Auto-sync top 10 latest videos from her YouTube channel daily
+      async function syncLatestTenVideos() {
+        try {
+          let channelId = EXPLICIT_CHANNEL_ID;
+          if (!channelId) {
+            const handleRes = await fetch(`https://yt.lemnoslife.com/noKey/channels?forHandle=${encodeURIComponent(CHANNEL_HANDLE)}&part=id`);
+            if (handleRes.ok) {
+              const handleData = await handleRes.json();
+              channelId = handleData?.items?.[0]?.id || "";
+            }
+          }
+          if (!channelId) return;
+
+          const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+          const feedRes = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
+          if (!feedRes.ok) return;
+
+          const feedData = await feedRes.json();
+          const latestIds = (feedData?.items || [])
+            .map(item => {
+              const match = (item.guid || item.link || "").match(/(?:yt:video:|v=|shorts\/)([a-zA-Z0-9_-]{11})/);
+              return match ? match[1] : null;
+            })
+            .filter(Boolean)
+            .slice(0, 10);
+
+          if (latestIds.length > 0) {
+            buildCarousel(latestIds);
+          }
+        } catch (err) {
+          // Silently keep fallback videos if offline or blocked in sandbox
+        }
+      }
+
+      buildCarousel(FALLBACK_VIDEOS);
+      syncLatestTenVideos();
+    })();
+  </script>
+</body>
+</html>
